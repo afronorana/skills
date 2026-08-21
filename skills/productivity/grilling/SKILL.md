@@ -10,16 +10,22 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 Format a round like so:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs>
+
+- **a)** <first option>
+- **b)** <second option>
+- **c)** <third option>
 
 ➡️ <your recommended answer>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q2** - **<question title>**: <question body, when the question is open or yes/no, with no options to list>
 
 ➡️ <your recommended answer>
 ```
+
+Never inline the options in the question body. When a question offers a choice, each option goes on its own line as a lettered bullet, one short line each, so the user can answer "1b, 2 yes". A question with nothing to choose between keeps the plain body shown in Q2.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
